@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareSync Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* ===== FLOATING CIRCLES ===== */
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            animation: floatCircle 8s infinite ease-in-out;
+        }
+        .circle-1 {
+             width: 300px; height: 300px;
+              top: -100px; left: -100px;
+               animation-delay: 0s; }
+        .circle-2 { 
+            width: 200px; height: 200px; 
+            bottom: -80px; right: -80px; 
+            animation-delay: 2s; }
+        .circle-3 {
+             width: 150px; height: 150px; 
+             top: 50%; right: 10%;
+              animation-delay: 1s; }
+        .circle-4 { 
+            width: 100px; height: 100px; 
+            bottom: 20%; left: 8%; 
+            animation-delay: 3s; }
+
+        @keyframes floatCircle {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50%       { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* ===== MAIN SPLASH CONTAINER ===== */
+        .splash {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                 transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== LOGO CIRCLE ===== */
+        .logo-circle {
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: logoPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { 
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 0 rgba(255,255,255,0.3); }
+            50%       { 
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 20px rgba(255,255,255,0); }
+        }
+
+        .logo-circle i { font-size: 3.5rem; color: #1e3c72; }
+
+        /* ===== HOSPITAL NAME ===== */
+        .hospital-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .hospital-tagline {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== LOADING BAR ===== */
+        .loading-wrap {
+            width: 280px;
+            margin: 0 auto 20px;
+            animation: fadeIn 1s ease 0.7s both;
+        }
+
+        .loading-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-fill {
+            height: 100%;
+            width: 0%;
+            background: white;
+            border-radius: 10px;
+            animation: loadFill 3s ease forwards;
+        }
+
+        @keyframes loadFill {
+            0%   { width: 0%; }
+            30%  { width: 40%; }
+            60%  { width: 70%; }
+            85%  { width: 90%; }
+            100% { width: 100%; }
+        }
+
+        .loading-text {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.78rem;
+            margin-top: 12px;
+            letter-spacing: 1px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.4; }
+        }
+
+        /* ===== DOTS ===== */
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 30px;
+            animation: fadeIn 1s ease 0.9s both;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            animation: dotPulse 1.5s infinite ease-in-out;
+        }
+
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); background: rgba(255,255,255,0.4); }
+            50%       { transform: scale(1.4); background: white; }
+        }
+
+        /* ===== PAGE FADE OUT ===== */
+        body.fade-out {
+            animation: pageOut 0.6s ease forwards;
+        }
+
+        @keyframes pageOut {
+            to { opacity: 0; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background circles -->
+<div class="circle circle-1"></div>
+<div class="circle circle-2"></div>
+<div class="circle circle-3"></div>
+<div class="circle circle-4"></div>
+
+<!-- Splash Content -->
+<div class="splash">
+
+    <!-- Logo -->
+    <div class="logo-circle">
+        <i class="fas fa-hospital"></i>
+    </div>
+
+    <!-- Name -->
+    <div class="hospital-name">CareSync</div>
+    <div class="hospital-tagline">Hospital Management System</div>
+
+    <!-- Loading Bar -->
+    <div class="loading-wrap">
+        <div class="loading-track">
+            <div class="loading-fill"></div>
+        </div>
+        <div class="loading-text">Loading system...</div>
+    </div>
+
+    <!-- Dots -->
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+</div>
+
+<script>
+    // 3.2 second baad dashboard par jao
+    setTimeout(function() {
+        document.body.classList.add('fade-out');
+
+        setTimeout(function() {
+            window.location.href = 'home.php';
+        }, 1000);
+
+    }, 3200);
+</script>
+
+</body>
+</html>
